@@ -9,7 +9,7 @@
 | Área | Estado observado |
 |---|---|
 | Correcciones de aplicación | La rama de seguridad contiene correcciones de autenticación y ventas, validación de entradas y archivos, mitigaciones XSS/CSP y pruebas de capacidad. El PR sigue abierto y en borrador. |
-| Pruebas en GitHub | El commit 0db9c52 tuvo CI exitoso (7 suites y 54 pruebas, según los registros revisados). Ese resultado es anterior a la actualización de dependencias descrita abajo. |
+| Pruebas en GitHub | El commit 65a8b9e (actualización de dependencias e informe) tuvo CI exitoso en la ejecución #28: 7/7 suites, 54/54 pruebas y cero vulnerabilidades. |
 | Dependencias | En la copia local se actualizaron Jest, Nodemon y resoluciones transitivas. La auditoría completa local terminó con cero vulnerabilidades; hay que confirmar el mismo resultado en CI al actualizar el PR. |
 | Copia local y GitHub | No son una sola versión todavía. La rama local y la rama remota tienen historiales divergentes y la copia local tiene cambios sin registrar. La actualización local de dependencias y este informe deben quedar sincronizados con la rama remota. |
 | Producción | Railway informa que la API y PostgreSQL están Offline. No se observan copias de seguridad configuradas ni copias disponibles. No se hizo reinicio, restauración, cambio de variables, migración ni despliegue. |
@@ -120,9 +120,9 @@ El estado describe el código de la rama de seguridad y las verificaciones dispo
 
 ## 8. Diferencia entre la copia local y el PR
 
-El PR #1 está abierto, en borrador y mergeable; no está fusionado. Su rama remota era 0db9c52 al comenzar esta revisión. La copia local en VS Code tiene el mismo nombre de rama, pero su HEAD era ad5a2d4; Git reportó 20 commits que solo están en la rama remota y 5 que solo están en la local, además de cambios locales sin registrar. Un fetch intentado no pudo escribir .git/FETCH_HEAD incluso después de conceder acceso a .git.
+El PR #1 está abierto, en borrador y mergeable; no está fusionado. La rama remota quedó en 65a8b9e después de subir informe y dependencias. La copia local en VS Code tiene el mismo nombre de rama, pero su HEAD era ad5a2d4; Git reportó 20 commits que solo están en la rama remota y 5 que solo están en la local, además de cambios locales sin registrar. Un fetch no pudo escribir .git/FETCH_HEAD: el archivo tiene una regla de Windows que deniega escritura a esta sesión, incluso después de conceder acceso a .git.
 
-Por eso aún no es correcto decir que el repositorio local y GitHub contienen un único historial sincronizado. Antes de unirlos hay que preservar los cambios de ambos lados, revisar conflictos de rutas de ventas/admin y volver a ejecutar CI. La rama remota ya tuvo un CI exitoso, pero la actualización de dependencias local de este informe aún requiere subir y verificar su nuevo CI.
+Por eso aún no es correcto decir que el repositorio local y GitHub contienen un único historial sincronizado. Antes de unirlos hay que preservar los cambios de ambos lados, revisar conflictos de rutas de ventas/admin y volver a ejecutar CI. La actualización de dependencias subida al PR pasó CI #28; esa ejecución valida la rama remota, no los cambios locales divergentes que siguen sin registrar.
 
 ## 9. Orden de trabajo recomendado
 
