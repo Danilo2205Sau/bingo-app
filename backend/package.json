@@ -29,12 +29,13 @@
     "tesseract.js": "^5.0.0"
   },
   "devDependencies": {
-    "jest": "^29.7.0",
-    "nodemon": "^3.0.0",
+    "jest": "30.4.2",
+    "nodemon": "^3.1.14",
     "supertest": "^7.3.1"
   },
   "overrides": {
-    "minimatch": "^11.0.1"
+    "minimatch": "^11.0.8",
+    "glob": "^14.0.6"
   },
   "jest": {
     "testEnvironment": "node",
